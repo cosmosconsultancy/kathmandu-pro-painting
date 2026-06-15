@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Kathmandu Pro Painting</title>
+    <meta name="description" content="Learn about Kathmandu Pro Painting. With over 7 years of experience, we deliver premium residential and commercial painting services across Melbourne and St Albans.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E8611A',        
+                        'primary-dark': '#C44E0F', 
+                        secondary: '#1E1E1E',      
+                        'neutral-dark': '#2D2D2D', 
+                        'neutral-mid': '#F5F0EB',  
+                        'neutral-light': '#FAFAF8',
+                        accent: '#FFF3E8',         
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="font-sans text-neutral-dark bg-neutral-light antialiased flex flex-col min-h-screen">
+
+    <!-- ============================================== -->
+    <!-- HEADER & NAVIGATION                            -->
+    <!-- ============================================== -->
+    <header x-data="{ mobileMenuOpen: false }" class="bg-secondary text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+					    <img class="h-12 w-auto object-contain" src="logo.png" alt="Kathmandu Pro Painting Logo">
+                        <span class="font-heading font-bold text-xl tracking-wide hidden sm:block">
+                            KATHMANDU<br><span class="text-primary text-sm tracking-widest">PRO PAINTING</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Home</a>
+                    <a href="services.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Services</a>
+                    <a href="portfolio.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Portfolio</a>
+                    <a href="about.html" class="text-primary font-bold transition-colors duration-200">About</a>
+                    <a href="contact.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="contact.html" class="bg-primary hover:bg-primary-dark text-white font-heading font-semibold py-2.5 px-6 rounded-md transition-all duration-300 shadow-md">
+                        Get a Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="text-white hover:text-primary focus:outline-none transition-colors">
+                        <svg class="h-8 w-8" x-show="!mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="h-8 w-8" x-show="mobileMenuOpen" x-cloak fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div x-show="mobileMenuOpen" x-cloak class="md:hidden bg-neutral-dark border-t border-gray-700 shadow-xl absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col gap-2">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Home</a>
+                <a href="services.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Services</a>
+                <a href="portfolio.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Portfolio</a>
+                <a href="about.html" class="block px-3 py-3 rounded-md text-base font-bold bg-primary text-white">About</a>
+                <a href="contact.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- PAGE HERO BANNER                               -->
+    <!-- ============================================== -->
+    <section class="bg-secondary py-16 lg:py-24 border-b-4 border-primary relative overflow-hidden">
+        <!-- Background subtle pattern/image -->
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Texture background" class="w-full h-full object-cover" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 flex flex-col items-center">
+            
+            <!-- THE BIG LOGO GOES HERE! -->
+            <img src="logo.png" alt="Kathmandu Pro Painting" class="w-48 md:w-64 mb-8 object-contain">
+
+            <h1 class="font-heading text-4xl md:text-5xl font-extrabold text-white mb-4">About Kathmandu Pro Painting</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Transforming spaces across Melbourne with precision, passion, and premium quality.</p>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- OUR STORY SECTION                              -->
+    <!-- ============================================== -->
+    <section class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                
+                <!-- Text Content -->
+                <div>
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Our Story</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-secondary mb-6 leading-tight">
+                        Melbourne's Trusted Painting Professionals
+                    </h2>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        Operating successfully since 2020, Kathmandu Pro Painting is a locally owned and operated business rooted right here in Melbourne. We specialize in transforming spaces with expert painting solutions for both residential homes and commercial businesses.
+                    </p>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        Backed by over 7 years of hands-on industry experience, our skilled team knows exactly what it takes to deliver flawless results that stand the test of time. Whether it is breathing new life into a living room, protecting a commercial exterior from the harsh Australian elements, or restoring a tired timber deck, we approach every single job with the same level of dedication and meticulous attention to detail.
+                    </p>
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        We believe that a great paint job is about more than just color—it is about preparation, using only the highest quality materials, and applying proven techniques. That is the standard we bring to every property in St Albans and the wider Melbourne area.
+                    </p>
+                </div>
+
+                <!-- Image / Visual -->
+                <div class="relative">
+                    <!-- Main image (painting detail, not a face) -->
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Professional paint mixing and preparation" class="rounded-2xl shadow-xl w-full h-[500px] object-cover">
+                    
+                    <!-- Floating Experience Badge -->
+                    <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-xl border border-gray-100 hidden sm:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-accent text-primary w-14 h-14 rounded-full flex items-center justify-center">
+                                <span class="font-heading font-extrabold text-2xl">7+</span>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-secondary text-lg">Years of</p>
+                                <p class="text-gray-500 text-sm">Industry Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- WHY CHOOSE US SECTION                          -->
+    <!-- ============================================== -->
+    <section class="bg-neutral-mid py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">The Kathmandu Difference</span>
+                <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-secondary mb-4">Why Choose Us For Your Project?</h2>
+                <p class="text-gray-600 text-lg">We don't just paint walls; we protect and enhance your biggest investment. Here is what sets us apart.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-secondary mb-3">Fully Insured</h3>
+                    <p class="text-gray-600">Peace of mind for your property. We carry full public liability insurance to protect you and your home.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-secondary mb-3">Premium Materials</h3>
+                    <p class="text-gray-600">We never cut corners. We exclusively use high-end, durable paints and materials from trusted industry brands.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-secondary mb-3">Workmanship Guarantee</h3>
+                    <p class="text-gray-600">We stand firmly behind our work. Your satisfaction is completely guaranteed on every single project.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-secondary mb-3">5-Star Rated</h3>
+                    <p class="text-gray-600">Our reputation is built on trust, punctuality, and consistent 5-star feedback from local Melbourne clients.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CTA BANNER                                     -->
+    <!-- ============================================== -->
+    <section class="bg-primary py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-heading text-3xl font-extrabold text-white mb-6">Experience the Kathmandu Difference</h2>
+            <p class="text-white/90 text-lg mb-8">Ready to bring your vision to life? Let's discuss your project and provide you with a free, no-obligation quote.</p>
+            <a href="contact.html" class="inline-flex justify-center items-center bg-white text-primary font-heading font-bold py-3.5 px-8 rounded-md transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-neutral-light transform hover:-translate-y-0.5 text-lg">
+                Get Your Free Quote
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================== -->
+    <footer class="bg-neutral-dark pt-16 pb-8 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img class="h-12 w-auto object-contain" src="logo.png" alt="Kathmandu Pro Painting Logo">
+						<span class="font-heading font-bold text-lg text-white tracking-wide">
+                            KATHMANDU<br><span class="text-primary text-xs tracking-widest">PRO PAINTING</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Expert residential and commercial painting services based in Melbourne, prioritizing quality, precision, and customer satisfaction.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-colors">Our Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-primary transition-colors">Portfolio</a></li>
+                        <li><a href="about.html" class="text-primary transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Our Services</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li>Interior Painting</li>
+                        <li>Exterior Painting</li>
+                        <li>Commercial Painting</li>
+                        <li>Floor Coatings</li>
+                        <li>Timber Painting</li>
+                        <li>Roof Painting</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <a href="tel:0452458198" class="hover:text-primary transition-colors">0452 458 198</a>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:kathmandupropainting@gmail.com" class="hover:text-primary transition-colors">kathmandupropainting<br>@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Kathmandu Pro Painting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

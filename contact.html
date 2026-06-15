@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Kathmandu Pro Painting</title>
+    <meta name="description" content="Get a free quote for your painting project in Melbourne and St Albans. Contact Kathmandu Pro Painting today.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E8611A',        
+                        'primary-dark': '#C44E0F', 
+                        secondary: '#1E1E1E',      
+                        'neutral-dark': '#2D2D2D', 
+                        'neutral-mid': '#F5F0EB',  
+                        'neutral-light': '#FAFAF8',
+                        accent: '#FFF3E8',         
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="font-sans text-neutral-dark bg-neutral-light antialiased flex flex-col min-h-screen">
+
+    <!-- ============================================== -->
+    <!-- HEADER & NAVIGATION                            -->
+    <!-- ============================================== -->
+    <header x-data="{ mobileMenuOpen: false }" class="bg-secondary text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <img class="h-12 w-auto object-contain" src="logo.png" alt="Kathmandu Pro Painting Logo">
+						<span class="font-heading font-bold text-xl tracking-wide hidden sm:block">
+                            KATHMANDU<br><span class="text-primary text-sm tracking-widest">PRO PAINTING</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Home</a>
+                    <a href="services.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Services</a>
+                    <a href="portfolio.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">Portfolio</a>
+                    <a href="about.html" class="text-white hover:text-primary transition-colors duration-200 font-medium">About</a>
+                    <a href="contact.html" class="text-primary font-bold transition-colors duration-200">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="contact.html" class="bg-primary hover:bg-primary-dark text-white font-heading font-semibold py-2.5 px-6 rounded-md transition-all duration-300 shadow-md">
+                        Get a Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="text-white hover:text-primary focus:outline-none transition-colors">
+                        <svg class="h-8 w-8" x-show="!mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="h-8 w-8" x-show="mobileMenuOpen" x-cloak fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div x-show="mobileMenuOpen" x-cloak class="md:hidden bg-neutral-dark border-t border-gray-700 shadow-xl absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col gap-2">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Home</a>
+                <a href="services.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Services</a>
+                <a href="portfolio.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">Portfolio</a>
+                <a href="about.html" class="block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-primary">About</a>
+                <a href="contact.html" class="block px-3 py-3 rounded-md text-base font-bold bg-primary text-white">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- PAGE HERO BANNER                               -->
+    <!-- ============================================== -->
+    <section class="bg-secondary py-16 lg:py-24 border-b-4 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="font-heading text-4xl md:text-5xl font-extrabold text-white mb-4">Contact Us</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Get in touch today for a free, no-obligation quote on your next painting project.</p>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CONTACT SECTION                                -->
+    <!-- ============================================== -->
+    <section class="py-20 lg:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-8 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                
+                <!-- Left Column: Contact Details (Takes up 2/5 of the grid) -->
+                <div class="lg:col-span-2 bg-neutral-dark text-white p-10 lg:p-12 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-heading text-3xl font-bold mb-8">Let's Discuss Your Project</h2>
+                        <p class="text-gray-300 mb-10 leading-relaxed">
+                            Whether you need a single room refreshed or an entire commercial building painted, we are here to help. Fill out the form or reach out directly using the details below.
+                        </p>
+                        
+                        <div class="space-y-8">
+                            <!-- Phone -->
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="font-heading font-bold text-lg mb-1">Call Us</p>
+                                    <a href="tel:0452458198" class="text-gray-300 hover:text-white transition-colors">0452 458 198</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="font-heading font-bold text-lg mb-1">Email Us</p>
+                                    <a href="mailto:kathmandupropainting@gmail.com" class="text-gray-300 hover:text-white transition-colors break-all">kathmandupropainting@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Location -->
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="font-heading font-bold text-lg mb-1">Service Area</p>
+                                    <p class="text-gray-300">Mobile Service<br>Melbourne & St Albans, VIC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form (Takes up 3/5 of the grid) -->
+                <!-- REPLACE 'YOUR_FORM_ID' BELOW WITH YOUR ACTUAL FORMSPREE ENDPOINT -->
+                <div class="lg:col-span-3 p-10 lg:p-12">
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-6">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" name="name" id="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors" placeholder="John Doe">
+                            </div>
+                            <!-- Phone -->
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" id="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors" placeholder="0400 000 000">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" name="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors" placeholder="john@example.com">
+                            </div>
+                            <!-- Suburb -->
+                            <div>
+                                <label for="suburb" class="block text-sm font-semibold text-gray-700 mb-2">Job Suburb *</label>
+                                <input type="text" name="suburb" id="suburb" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors" placeholder="e.g. St Albans">
+                            </div>
+                        </div>
+
+                        <!-- Type of Job -->
+                        <div>
+                            <label for="job_type" class="block text-sm font-semibold text-gray-700 mb-2">Type of Job *</label>
+                            <select name="job_type" id="job_type" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors bg-white">
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="Interior Painting">Interior Painting</option>
+                                <option value="Exterior Painting">Exterior Painting</option>
+                                <option value="Commercial Painting">Commercial Painting</option>
+                                <option value="Floor Coating">Floor Coating</option>
+                                <option value="Timber Painting/Staining">Timber Painting/Staining</option>
+                                <option value="Roof Painting">Roof Painting</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Project Details *</label>
+                            <textarea name="message" id="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors resize-none" placeholder="Please describe your project, timeline, and any specific requirements..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div>
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-heading font-bold py-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 text-lg">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================== -->
+    <footer class="bg-neutral-dark pt-16 pb-8 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+						<img class="h-12 w-auto object-contain" src="logo.png" alt="Kathmandu Pro Painting Logo">
+                        <span class="font-heading font-bold text-lg text-white tracking-wide">
+                            KATHMANDU<br><span class="text-primary text-xs tracking-widest">PRO PAINTING</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Expert residential and commercial painting services based in Melbourne, prioritizing quality, precision, and customer satisfaction.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-colors">Our Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-primary transition-colors">Portfolio</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Our Services</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li>Interior Painting</li>
+                        <li>Exterior Painting</li>
+                        <li>Commercial Painting</li>
+                        <li>Floor Coatings</li>
+                        <li>Timber Painting</li>
+                        <li>Roof Painting</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <a href="tel:0452458198" class="hover:text-primary transition-colors">0452 458 198</a>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:kathmandupropainting@gmail.com" class="hover:text-primary transition-colors">kathmandupropainting<br>@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Kathmandu Pro Painting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
